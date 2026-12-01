@@ -13,6 +13,40 @@ media:
     rename: safe
 
 content:
+
+  - name: carousel
+    label: Homepage Carousel
+    type: collection
+    path: content/carousel
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Slide title
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: text
+      - name: image
+        label: Featured image
+        type: image
+        options:
+          media: images
+      - name: button_text
+        label: Button text
+        type: string
+      - name: url
+        label: Destination URL
+        type: string
+        required: true
+      - name: order
+        label: Display order
+        type: number
+        required: true
+      - name: published
+        label: Published
+        type: boolean
   - name: devotionals
     label: Free Devotionals
     type: collection
