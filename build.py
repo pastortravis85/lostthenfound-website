@@ -27,6 +27,31 @@ def media_url(value):
  return value
 
 s=(root/'template.html').read_text()
+# Load published homepage carousel slides.
+slides = [
+    p for p in entries('carousel')
+    if p.get('published') is True
+]
+
+def slide_order(slide):
+    try:
+        return int(slide.get('order', 999))
+    except (ValueError, TypeError):
+        return 999
+
+slides.sort(key=slide_order)
+
+for slide in slides:
+    slide['image'] = media_url(slide.get('image'))
+
+carousel_json = json.dumps(
+    slides, ensure_ascii=False, default=str
+).replace('<', '\\u003c')
+
+s = s.replace(
+    '/* CMS_CAROUSEL_DATA */[]',
+    carousel_json
+)
 # Original presentation is preserved; replace hardcoded sample collections with CMS data.
 s=re.sub(r'const books=\[.*?\];function bookCard', lambda m: 'const books='+json.dumps(books,ensure_ascii=False)+';function bookCard', s, count=1, flags=re.S)
 s=re.sub(r'const resources=\[.*?\];let activeFilter', 'const resources='+json.dumps(resources,ensure_ascii=False)+';let activeFilter',s,count=1,flags=re.S)
